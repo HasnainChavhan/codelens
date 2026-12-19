@@ -1,20 +1,20 @@
 import os
+from pathlib import Path
 from sqlalchemy import create_engine
+from sqlalchemy.engine import URL
 from dotenv import load_dotenv
 
-load_dotenv()
-
 def get_engine():
-    db_host = os.getenv("POSTGRES_HOST")
-    if db_host:
-        db_user = os.getenv("POSTGRES_USER", "admin")
-        db_pass = os.getenv("POSTGRES_PASSWORD", "password")
-        db_name = os.getenv("POSTGRES_DB", "ecommerce")
-        db_port = os.getenv("POSTGRES_PORT", "5432")
-        db_url = f"postgresql+psycopg2://{db_user}:{db_pass}@{db_host}:{db_port}/{db_name}"
-    else:
-        # Default to SQLite for simplicity if postgres isn't configured
-        os.makedirs("data", exist_ok=True)
-        db_url = "sqlite:///data/ecommerce.db"
-    
-    return create_engine(db_url)
+    load_dotenv()
+    if os.getenv("POSTGRES_HOST"):
+        required = ("POSTGRES_USER", "POSTGRES_PASSWORD", "POSTGRES_DB")
+        missing = [key for key in required if not os.getenv(key)]
+        if missing:
+            raise RuntimeError("Missing database settings: " + ", ".join(missing))
+        url = URL.create("postgresql+psycopg2", username=os.environ["POSTGRES_USER"],
+                         password=os.environ["POSTGRES_PASSWORD"], host=os.environ["POSTGRES_HOST"],
+                         port=int(os.getenv("POSTGRES_PORT", "5432")), database=os.environ["POSTGRES_DB"])
+        return create_engine(url, pool_pre_ping=True, pool_size=3, max_overflow=2)
+    path = Path(os.getenv("CODELENS_DB_PATH", "data/ecommerce.db"))
+    path.parent.mkdir(parents=True, exist_ok=True)
+    return create_engine(URL.create("sqlite", database=str(path.resolve())))
