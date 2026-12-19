@@ -1,4 +1,8 @@
-# codelens
+# CodeLens BI — Business Intelligence & Analytics
+
+**Portfolio scope:** Prototype source; the full BI integrations and data provenance require validation.
+
+[Project directory](https://hasnainchavhan.github.io/#projects) · [Deployment and verification map](https://github.com/HasnainChavhan/HasnainChavhan.github.io/blob/main/docs/DEPLOYMENT_STATUS.md)
 
 ![Python](https://img.shields.io/badge/Python-3.10-blue)
 ![Plotly Dash](https://img.shields.io/badge/Plotly_Dash-2.14-008080)
