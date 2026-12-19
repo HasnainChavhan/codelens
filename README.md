@@ -1,6 +1,8 @@
 # CodeLens BI — Business Intelligence & Analytics
 
-**Portfolio scope:** Prototype source; the full BI integrations and data provenance require validation.
+A Plotly Dash business intelligence application that uses SQL-backed e-commerce data to explore revenue, order volume, customer segments and product performance.
+
+**Current status:** Prototype source; the full BI integrations and data provenance require validation.
 
 [Project directory](https://hasnainchavhan.github.io/#projects) · [Deployment and verification map](https://github.com/HasnainChavhan/HasnainChavhan.github.io/blob/main/docs/DEPLOYMENT_STATUS.md)
 
