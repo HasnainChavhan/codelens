@@ -2,6 +2,10 @@
 
 A SQL-backed sales analytics dashboard built with Plotly Dash, SQLAlchemy and SQLite. Explore completed orders through date range and product-category filters; all charts and KPIs reflect the current query selection.
 
+**Live demonstration:** [CodeLens BI](https://codelens-bi.onrender.com/) (fictional dataset, free hosting; possible cold start).
+
+[CI and container smoke test](https://github.com/HasnainChavhan/codelens/actions/runs/50528827825)
+
 ## Run
 
 ```bash
