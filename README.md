@@ -4,7 +4,7 @@ A SQL-backed sales analytics dashboard built with Plotly Dash, SQLAlchemy and SQ
 
 **Live demonstration:** [CodeLens BI](https://codelens-bi.onrender.com/) (fictional dataset, free hosting; possible cold start).
 
-[CI and container smoke test](https://github.com/HasnainChavhan/codelens/actions/runs/50528827825)
+[CI and container smoke test](https://github.com/HasnainChavhan/codelens-bi/actions/runs/50528827825)
 
 ## Run
 
