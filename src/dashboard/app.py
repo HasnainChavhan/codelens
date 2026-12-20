@@ -62,7 +62,7 @@ def panel(graph_id):
 
 app.layout = html.Div([
     html.Header([html.Div([html.Div("CodeLens BI", className="brand"), html.Div("Sales intelligence", className="small-muted")]),
-                 html.Nav([html.A("Source", href="https://github.com/HasnainChavhan/codelens"), html.A("Portfolio", href="https://hasnainchavhan.github.io/")])], className="topbar"),
+                 html.Nav([html.A("Source", href="https://github.com/HasnainChavhan/codelens-bi"), html.A("Portfolio", href="https://hasnainchavhan.github.io/")])], className="topbar"),
     html.Main([
         html.Div([html.H1("Revenue & customer analysis"), html.P("Use a date range and product category to explore completed orders. Every metric is derived from SQL queries."),
                   html.Span("Fictional dataset · 2025" if demo_mode else "Configured database", className="data-label")], className="heading"),
